@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Refleksi Kegiatan Kokurikuler</title>
+  <!-- Import Font Modern -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #0f172a;
+      overflow: hidden;
+    }
+
+    /* ==========================================================================
+       VIEWPORT & STAGE SCALING (16:9 RESPONSIVE LOGIC)
+       ========================================================================== */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background-color: #020617;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1280px;
+      height: 720px;
+      transform-origin: top left;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    /* ==========================================================================
+       CONTAINER & SLIDE STYLING
+       ========================================================================== */
+    .container {
+      width: 100%;
+      height: 100%;
+      max-width: 1200px;
+      max-height: 680px;
+      border-radius: 30px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.5s ease;
+    }
+
+    /* Top Navigation Icons */
+    .top-nav {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      display: flex;
+      gap: 12px;
+      z-index: 10;
+    }
+
+    .btn-icon {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.3rem;
+      cursor: pointer;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      transition: all 0.25s ease;
+    }
+
+    .btn-icon:hover {
+      background: #ffffff;
+      transform: translateY(-3px) rotate(5deg);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Slide System & Animations */
+    .slide {
+      display: none;
+      padding: 50px 60px 40px 60px;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      opacity: 0;
+      height: 100%;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .slide.active {
+      display: flex !important;
+      animation: pageTransition 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageTransition {
+      from { 
+        opacity: 0; 
+        transform: scale(0.96) translateY(10px); 
+      }
+      to { 
+        opacity: 1; 
+        transform: scale(1) translateY(0); 
+      }
+    }
+
+    /* ==========================================================================
+       VARIAN DESAIN TIAP HALAMAN (TEMA UNIK)
+       ========================================================================== */
+    
+    .slide-welcome {
+      background-color: #f8fafc;
+      background-image: url('background.jpg') !important;
+      background-position: center center !important;
+      background-size: cover !important;
+      background-repeat: no-repeat !important;
+    }
+
+    .theme-panduan {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ecfdf5 100%);
+      border: 2px solid #0891b2;
+    }
+    .theme-panduan .step-badge {
+      background: linear-gradient(135deg, #0d9488 0%, #0284c7 100%);
+    }
+
+    .theme-identitas {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border: 2px solid #6366f1;
+    }
+    .theme-identitas .step-badge {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+
+    .theme-q0 {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border: 2px solid #f97316;
+    }
+    .theme-q0 .step-badge {
+      background: linear-gradient(135deg, #ea580c 0%, #d97706 100%);
+    }
+
+    .theme-q1 {
+      background: linear-gradient(135deg, #f3e8ff 0%, #fae8ff 100%);
+      border: 2px solid #a855f7;
+    }
+    .theme-q1 .step-badge {
+      background: linear-gradient(135deg, #9333ea 0%, #c026d3 100%);
+    }
+
+    .theme-q2 {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border: 2px solid #22c55e;
+    }
+    .theme-q2 .step-badge {
+      background: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+    }
+
+    .theme-q3 {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid #3b82f6;
+    }
+    .theme-q3 .step-badge {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    }
+
+    .theme-finish {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      border: 2px solid #eab308;
+    }
+
+    .panduan-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 5px;
+      margin-bottom: 5px;
+    }
+
+    .panduan-img {
+      width: 100%;
+      max-height: 480px;
+      height: auto;
+      border-radius: 20px;
+      object-fit: contain;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      border: 1px solid #cbd5e1;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #ffffff;
+      padding: 8px 20px;
+      border-radius: 30px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .form-group {
+      margin-top: 20px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #1e293b;
+      letter-spacing: 0.5px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 16px 22px;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      outline: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+    }
+
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%230f172a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 20px center;
+      background-size: 18px;
+      cursor: pointer;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      border-color: #0284c7;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 5px rgba(2, 132, 199, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 160px;
+      line-height: 1.7;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       STYLING INTERAKTIF TOMBOL
+       ========================================================================== */
+    .btn, .btn-secondary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 26px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      flex: 0 0 auto;
+      text-align: center;
+      min-width: 155px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 20px -4px rgba(15, 23, 42, 0.3);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 25px -4px rgba(15, 23, 42, 0.5);
+      background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px -4px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-secondary:hover {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 100%);
+      border-color: rgba(255, 255, 255, 0.4);
+      color: #ffffff;
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 25px -4px rgba(225, 29, 72, 0.5);
+    }
+
+    .btn:active, .btn-secondary:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn .icon-arrow-right, .btn .icon-action {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-style: normal;
+    }
+
+    .btn-secondary .icon-arrow-left {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-style: normal;
+    }
+
+    .btn:hover .icon-arrow-right {
+      transform: translateX(6px);
+    }
+
+    .btn:hover .icon-action {
+      transform: scale(1.2) rotate(10deg);
+    }
+
+    .btn-secondary:hover .icon-arrow-left {
+      transform: translateX(-6px);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.5) !important;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
+      box-shadow: 0 12px 28px -4px rgba(37, 99, 235, 0.7) !important;
+    }
+
+    .btn-submit .icon-sparkle {
+      display: inline-block;
+      animation: pulseSparkle 1.5s infinite ease-in-out;
+    }
+
+    @keyframes pulseSparkle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.3) rotate(15deg); }
+    }
+
+    .finish-icon {
+      font-size: 5rem;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- VIEWPORT UTAMA -->
+  <div id="viewport">
+    <!-- PANGGUNG STAGE 16:9 -->
+    <div id="stage">
+      
+      <div class="container" id="mainContainer">
+        <!-- NAVIGASI ICON ATAS -->
+        <div class="top-nav">
+          <button class="btn-icon" id="btn-home" onclick="resetForm()" title="Kembali ke Halaman Awal" style="display: none;">🏠</button>
+        </div>
+
+        <!-- 1. HALAMAN AWAL -->
+        <div class="slide slide-welcome active" id="slide-0">
+          <div></div>
+          <div class="btn-group" style="justify-content: center;">
+            <button class="btn" onclick="goToSlide('panduan')">
+              <span>MULAI SEKARANG</span>
+              <i class="icon-arrow-right">➔</i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. HALAMAN PANDUAN -->
+        <div class="slide theme-panduan" id="slide-panduan">
+          <div>
+            <div class="step-badge">📖 Panduan Pengisian</div>
+            <div class="panduan-container">
+              <img src="panduan.jpg" alt="Gambar Panduan" class="panduan-img" onerror="this.onerror=null; this.src='https://via.placeholder.com/800x450?text=Gambar+Panduan+Belum+Diunggah';">
+            </div>
+          </div>
+          <div class="btn-group" style="justify-content: space-between;">
+            <button class="btn-secondary" onclick="goToSlide(0)">
+              <i class="icon-arrow-left">⬅</i>
+              <span>KEMBALI</span>
+            </button>
+            <button class="btn" onclick="goToSlide(1)">
+              <span>ISI IDENTITAS</span>
+              <i class="icon-action">📝</i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. HALAMAN IDENTITAS -->
+        <div class="slide theme-identitas" id="slide-1">
+          <div>
+            <div class="step-badge">📝 Langkah 1: Profil</div>
+            <h2>Mari berkenalan 👋</h2>
+            <p style="color: #475569; font-size: 1.05rem;">Isi identitas dirimu dengan lengkap sebelum memulai refleksi.</p>
+            
+            <div class="form-group">
+              <label for="nama">NAMA LENGKAP</label>
+              <input type="text" id="nama" placeholder="Tulis nama lengkapmu sesuai presensi..." required>
+            </div>
+            
+            <div class="form-group">
+              <label for="kelas">KELAS</label>
+              <select id="kelas" required>
+                <option value="" disabled selected>-- Pilih Kelas --</option>
+                <optgroup label="Kelas X">
+                  <option value="X 1">X 1</option>
+                  <option value="X 2">X 2</option>
+                  <option value="X 3">X 3</option>
+                  <option value="X 4">X 4</option>
+                  <option value="X 5">X 5</option>
+                  <option value="X 6">X 6</option>
+                  <option value="X 7">X 7</option>
+                  <option value="X 8">X 8</option>
+                  <option value="X 9">X 9</option>
+                  <option value="X 10">X 10</option>
+                  <option value="X 11">X 11</option>
+                </optgroup>
+                <optgroup label="Kelas XI">
+                  <option value="XI 1">XI 1</option>
+                  <option value="XI 2">XI 2</option>
+                  <option value="XI 3">XI 3</option>
+                  <option value="XI 4">XI 4</option>
+                  <option value="XI 5">XI 5</option>
+                  <option value="XI 6">XI 6</option>
+                  <option value="XI 7">XI 7</option>
+                  <option value="XI 8">XI 8</option>
+                  <option value="XI 9">XI 9</option>
+                </optgroup>
+                <optgroup label="Kelas XII">
+                  <option value="XII 1">XII 1</option>
+                  <option value="XII 2">XII 2</option>
+                  <option value="XII 3">XII 3</option>
+                  <option value="XII 4">XII 4</option>
+                  <option value="XII 5">XII 5</option>
+                  <option value="XII 6">XII 6</option>
+                  <option value="XII 7">XII 7</option>
+                  <option value="XII 8">XII 8</option>
+                  <option value="XII 9">XII 9</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="btn-group" style="justify-content: space-between;">
+            <button class="btn-secondary" onclick="goToSlide('panduan')">
+              <i class="icon-arrow-left">⬅</i>
+              <span>KEMBALI</span>
+            </button>
+            <button class="btn" onclick="submitIdentitas()">
+              <span>LANJUT</span>
+              <i class="icon-arrow-right">➔</i>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. SLIDE PERTANYAAN (DINAMIS VIA JS) -->
+        <div id="dynamic-slides" style="display: contents;"></div>
+
+        <!-- 5. SLIDE FINISH -->
+        <div class="slide theme-finish" id="slide-finish">
+          <div style="text-align: center; margin: auto 0;">
+            <div class="finish-icon">🏆</div>
+            <h2>Hore! Refleksi Terkirim</h2>
+            <p style="color: #475569; font-size: 1.1rem; margin-top: 10px; max-width: 500px; margin-left: auto; margin-right: auto;">
+              Terima kasih banyak telah meluangkan waktu untuk membagikan sudut pandang dan pengalaman berhargamu.
+            </p>
+          </div>
+          <div class="btn-group" style="justify-content: center;">
+            <button class="btn" onclick="resetForm()">
+              <i class="icon-arrow-left">🏠</i>
+              <span>KEMBALI KE BERANDA</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       KONFIGURASI APPS SCRIPT WEB APP URL
+       ========================================================================== */
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx8FuICXtq-AswFLjPgrb8-PBOd86WIA2yIsT8VJKIbPfmqGYVxVBeMuYPClC5EcJG24A/exec";
+
+    /* ==========================================================================
+       SCALING PANGGUNG 16:9 RESPONSIVE LOGIC
+       ========================================================================== */
+    const stage = document.getElementById('stage');
+
+    function resizeStage(){
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const scale = Math.min(w / 1280, h / 720);
+      
+      stage.style.transform = 'scale(' + scale + ')';
+      stage.style.left = ((w - 1280 * scale) / 2) + 'px';
+      stage.style.top  = ((h - 720 * scale) / 2) + 'px';
+    }
+
+    window.addEventListener('resize', resizeStage); 
+    resizeStage();
+
+    /* ==========================================================================
+       KONFIGURASI PERTANYAAN
+       ========================================================================== */
+    const questions = [
+      "Apa kegiatan atau peristiwa yang baru saja kamu lakukan?",
+      "Bagaimana perasaanmu pada saat melaksanakan kegiatan ini?",
+      "Apa pembelajaran yang kamu dapat?",
+      "Prinsip atau langkah apa yang akan kamu terapkan dari pembelajaran ini?"
+    ];
+
+    /* ==========================================================================
+       LOGIKA APLIKASI SLIDE & REFLEKSI
+       ========================================================================== */
+    let userData = {
+      nama: "",
+      kelas: "",
+      answers: {}
+    };
+
+    function initQuestions() {
+      const container = document.getElementById('dynamic-slides');
+      container.innerHTML = '';
+
+      questions.forEach((q, index) => {
+        const slideIndex = index + 2;
+        const isLastQuestion = index === questions.length - 1;
+        const prevIndex = slideIndex - 1;
+        
+        const slideDiv = document.createElement('div');
+        slideDiv.className = `slide theme-q${index}`;
+        slideDiv.id = `slide-${slideIndex}`;
+
+        const nextButtonHtml = isLastQuestion 
+          ? `<button class="btn btn-submit" id="btn-submit-final" onclick="submitRefleksi()">
+              <span>KIRIM REFLEKSI</span>
+              <i class="icon-sparkle">✨</i>
+             </button>`
+          : `<button class="btn" onclick="nextQuestion(${index})">
+              <span>LANJUT</span>
+              <i class="icon-arrow-right">➔</i>
+             </button>`;
+
+        slideDiv.innerHTML = `
+          <div>
+            <div class="step-badge">💡 Pertanyaan ${index + 1} / ${questions.length}</div>
+            <h2>${q}</h2>
+            <div class="form-group">
+              <textarea id="ans-${index}" placeholder="Tuliskan refleksi jujur dan cerita lengkapmu di sini..."></textarea>
+            </div>
+          </div>
+          <div class="btn-group" style="justify-content: space-between;">
+            <button class="btn-secondary" onclick="prevSlide(${prevIndex})">
+              <i class="icon-arrow-left">⬅</i>
+              <span>KEMBALI</span>
+            </button>
+            ${nextButtonHtml}
+          </div>
+        `;
+        container.appendChild(slideDiv);
+      });
+    }
+
+    function goToSlide(index) {
+      document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+      
+      const btnHome = document.getElementById('btn-home');
+      if (index === 0) {
+        btnHome.style.display = 'none';
+      } else {
+        btnHome.style.display = 'flex';
+      }
+
+      let target;
+      if (index === 'finish') {
+        target = document.getElementById('slide-finish');
+      } else if (index === 'panduan') {
+        target = document.getElementById('slide-panduan');
+      } else {
+        target = document.getElementById(`slide-${index}`);
+      }
+      
+      if (target) {
+        setTimeout(() => target.classList.add('active'), 50);
+        document.querySelector('.container').scrollTop = 0;
+      }
+    }
+
+    function nextSlide(index) {
+      goToSlide(index);
+    }
+
+    function prevSlide(index) {
+      goToSlide(index);
+    }
+
+    function submitIdentitas() {
+      const nama = document.getElementById('nama').value.trim();
+      const kelasSelect = document.getElementById('kelas');
+      const kelas = kelasSelect.value;
+
+      if (!nama || !kelas) {
+        alert("Ops! Mohon isi Nama dan pilih Kelasmu terlebih dahulu ya.");
+        return;
+      }
+
+      userData.nama = nama;
+      userData.kelas = kelas;
+      goToSlide(2);
+    }
+
+    function nextQuestion(qIndex) {
+      const ans = document.getElementById(`ans-${qIndex}`).value.trim();
+      if (!ans) {
+        alert("Yuk, bagikan sedikit ceritamu sebelum melanjutkan.");
+        return;
+      }
+      userData.answers[`q${qIndex + 1}`] = ans;
+      goToSlide(qIndex + 3);
+    }
+
+    function submitRefleksi() {
+      const lastIndex = questions.length - 1;
+      const ans = document.getElementById(`ans-${lastIndex}`).value.trim();
+      if (!ans) {
+        alert("Mohon isi jawaban pertanyaan terakhir terlebih dahulu.");
+        return;
+      }
+      userData.answers[`q${lastIndex + 1}`] = ans;
+      userData.timestamp = new Date().toLocaleString('id-ID', { timeZone: 'Asia/Jakarta' });
+
+      // Disable tombol saat proses pengiriman
+      const submitBtn = document.getElementById('btn-submit-final');
+      if(submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Mengirim...";
+      }
+
+      sendToAppsScript(userData);
+    }
+
+    function sendToAppsScript(data) {
+      if (!SCRIPT_URL || SCRIPT_URL.includes("GANTI_DENGAN_WEB_APP_URL")) {
+        console.warn("URL Web App belum diatur di variabel SCRIPT_URL.");
+        goToSlide('finish');
+        return;
+      }
+
+      // Menggunakan URLSearchParams agar data terkirim sebagai application/x-www-form-urlencoded
+      // Ini menyelesaikan masalah CORS & pembacaan parameter di Google Apps Script (e.parameter)
+      const payload = new URLSearchParams();
+      payload.append("timestamp", data.timestamp);
+      payload.append("nama", data.nama);
+      payload.append("kelas", data.kelas);
+      payload.append("q1", data.answers.q1 || "");
+      payload.append("q2", data.answers.q2 || "");
+      payload.append("q3", data.answers.q3 || "");
+      payload.append("q4", data.answers.q4 || "");
+
+      fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: payload.toString()
+      })
+      .then(() => {
+        goToSlide('finish');
+      })
+      .catch(error => {
+        console.error("Gagal mengirim data:", error);
+        goToSlide('finish');
+      });
+    }
+
+    function resetForm() {
+      const namaInput = document.getElementById('nama');
+      const kelasSelect = document.getElementById('kelas');
+      if(namaInput) namaInput.value = '';
+      if(kelasSelect) kelasSelect.selectedIndex = 0;
+      
+      questions.forEach((_, i) => {
+        const el = document.getElementById(`ans-${i}`);
+        if (el) el.value = '';
+      });
+      
+      userData = { nama: "", kelas: "", answers: {} };
+      initQuestions();
+      goToSlide(0);
+    }
+
+    // Inisialisasi awal
+    initQuestions();
+  </script>
+</body>
+</html>
